@@ -89,6 +89,11 @@ class LoadSAM3DBodyModel(io.ComfyNode):
         # Check if model exists locally, download if not
         model_exists = os.path.exists(model_file) and os.path.exists(mhr_path)
 
+        if not model_exists and os.environ.get("SAM3D_DOWNLOAD") != "1":
+            missing = [f for f in (model_file, mhr_path) if not os.path.exists(f)]
+            raise FileNotFoundError(
+                "SAM 3D Body: missing model files: {}. Nothing was downloaded. Put them there (from https://huggingface.co/{}), "
+                "or set SAM3D_DOWNLOAD=1 to allow the download.".format(", ".join(missing), cls.REPO_ID))
         if not model_exists:
             try:
                 from huggingface_hub import snapshot_download

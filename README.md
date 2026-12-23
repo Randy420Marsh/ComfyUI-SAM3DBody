@@ -20,6 +20,8 @@ Three options, in order of speed → reliability:
 
 > **macOS**: If `xtcocotools` build errors, the install script handles it. For manual install: `pip install --no-build-isolation xtcocotools`.
 
+> **Models (this fork)**: nothing is downloaded by itself. Put the files of [apozz/sam-3d-body-safetensors](https://huggingface.co/apozz/sam-3d-body-safetensors) in the model folder the node shows, or start ComfyUI once with `SAM3D_DOWNLOAD=1` to let the node fetch them.
+
 > **Please report any problems** you hit during installation or use of my nodes — open a [Discussion](https://github.com/PozzettiAndrea/ComfyUI-SAM3DBody/discussions) or [Issue](https://github.com/PozzettiAndrea/ComfyUI-SAM3DBody/issues). Very grateful for your help! 🙏
 
 ---
